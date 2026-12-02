@@ -20,6 +20,30 @@ pub fn main(init: std.process.Init) !void {
     std.debug.print("Read input for file {d} {s}\n", .{day, input});
     switch (day) {
         1 => try runDay(@import("day01.zig"), init.io, allocator, input),
+        2 => try runDay(@import("day02.zig"), init.io, allocator, input),
+        3 => try runDay(@import("day03.zig"), init.io, allocator, input),
+        4 => try runDay(@import("day04.zig"), init.io, allocator, input),
+        5 => try runDay(@import("day05.zig"), init.io, allocator, input),
+        6 => try runDay(@import("day06.zig"), init.io, allocator, input),
+        7 => try runDay(@import("day07.zig"), init.io, allocator, input),
+        8 => try runDay(@import("day08.zig"), init.io, allocator, input),
+        9 => try runDay(@import("day09.zig"), init.io, allocator, input),
+        10 => try runDay(@import("day10.zig"), init.io, allocator, input),
+        11 => try runDay(@import("day11.zig"), init.io, allocator, input),
+        12 => try runDay(@import("day12.zig"), init.io, allocator, input),
+        13 => try runDay(@import("day13.zig"), init.io, allocator, input),
+        14 => try runDay(@import("day14.zig"), init.io, allocator, input),
+        15 => try runDay(@import("day15.zig"), init.io, allocator, input),
+        16 => try runDay(@import("day16.zig"), init.io, allocator, input),
+        17 => try runDay(@import("day17.zig"), init.io, allocator, input),
+        18 => try runDay(@import("day18.zig"), init.io, allocator, input),
+        19 => try runDay(@import("day19.zig"), init.io, allocator, input),
+        20 => try runDay(@import("day20.zig"), init.io, allocator, input),
+        21 => try runDay(@import("day21.zig"), init.io, allocator, input),
+        22 => try runDay(@import("day22.zig"), init.io, allocator, input),
+        23 => try runDay(@import("day23.zig"), init.io, allocator, input),
+        24 => try runDay(@import("day24.zig"), init.io, allocator, input),
+        25 => try runDay(@import("day25.zig"), init.io, allocator, input),
         else => return error.UnknownDay
     }
 
