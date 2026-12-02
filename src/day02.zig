@@ -49,18 +49,44 @@ pub fn part2(allocator: std.mem.Allocator, input: []const u8) !u128 {
         counts[@intFromEnum(stepColor(step))] += 1;
     }
     // std.debug.print("{any}", .{counts});
-    var total: u128 = 6; // One extra since red starts on itself
-    // All instances of color falling on itself
-    for (counts) |freq| {
-        if (freq > 0) {
-            total += @intCast((freq-1) * 6);
-        }
+    // var total: u128 = 6; // One extra since red starts on itself
+    // // All instances of color falling on itself
+    // for (counts) |freq| {
+    //     if (freq > 0) {
+    //         total += @intCast((freq-1) * 6);
+    //     }
+    // }
+    // // Track motion between colours
+    // for (1..6) |idx| {
+    //     if (counts[idx] > 0) {
+    //         total += 5;
+    //     } else total -= 1; // Os reduce
+    // }
+    
+    // Optimized
+    var q: u32 = 0;
+    var cq: u32 = 0;
+    for (counts[1..], 1..6) |present, i| {
+        if (present == 0) continue;
+        if (q == 0) cq = @intCast(i); // Lowest active
+        q += 1;        
     }
-    // Track motion between colours
-    for (1..6) |idx| {
-        if (counts[idx] > 0) {
-            total += 5;
-        } else total -= 1; // Os reduce
-    }
-    return total;
+
+    if (q==0) return 6 * input.len;
+    return 6*input.len - 6 + cq;
+}
+
+test "Part 1" {
+    const allocator = std.testing.allocator;
+    try std.testing.expectEqual(@as(u128, 11), try part1(allocator, "roygbv"));
+    try std.testing.expectEqual(@as(u128, 30), try part1(allocator, "vbgyor"));
+    try std.testing.expectEqual(@as(u128, 35), try part1(allocator, "vvvvvv"));
+}
+
+
+test "Part 2" {
+    const allocator = std.testing.allocator;
+    try std.testing.expectEqual(@as(u128, 33), try part2(allocator, "vrvbvg"));
+    try std.testing.expectEqual(@as(u128, 55), try part2(allocator, "groovyyoyo"));
+    try std.testing.expectEqual(@as(u128, 103), try part2(allocator, "roygbvroygbvroygbv"));
 }
