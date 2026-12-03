@@ -17,7 +17,7 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const input = try readInput(init.io, allocator, day);
-    std.debug.print("Read input for file {d} {s}\n", .{day, input});
+    // std.debug.print("Read input for file {d} {s}\n", .{day, input});
     switch (day) {
         1 => try runDay(@import("day01.zig"), init.io, allocator, input),
         2 => try runDay(@import("day02.zig"), init.io, allocator, input),
@@ -31,19 +31,6 @@ pub fn main(init: std.process.Init) !void {
         10 => try runDay(@import("day10.zig"), init.io, allocator, input),
         11 => try runDay(@import("day11.zig"), init.io, allocator, input),
         12 => try runDay(@import("day12.zig"), init.io, allocator, input),
-        13 => try runDay(@import("day13.zig"), init.io, allocator, input),
-        14 => try runDay(@import("day14.zig"), init.io, allocator, input),
-        15 => try runDay(@import("day15.zig"), init.io, allocator, input),
-        16 => try runDay(@import("day16.zig"), init.io, allocator, input),
-        17 => try runDay(@import("day17.zig"), init.io, allocator, input),
-        18 => try runDay(@import("day18.zig"), init.io, allocator, input),
-        19 => try runDay(@import("day19.zig"), init.io, allocator, input),
-        20 => try runDay(@import("day20.zig"), init.io, allocator, input),
-        21 => try runDay(@import("day21.zig"), init.io, allocator, input),
-        22 => try runDay(@import("day22.zig"), init.io, allocator, input),
-        23 => try runDay(@import("day23.zig"), init.io, allocator, input),
-        24 => try runDay(@import("day24.zig"), init.io, allocator, input),
-        25 => try runDay(@import("day25.zig"), init.io, allocator, input),
         else => return error.UnknownDay
     }
 
