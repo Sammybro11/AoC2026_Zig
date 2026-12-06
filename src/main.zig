@@ -52,8 +52,8 @@ fn runDay(comptime Day: type, io: std.Io, allocator: std.mem.Allocator, input: [
     const p2 = try Day.part2(allocator, input);
     const t2 = clock.Timestamp.durationTo(start2, clock.Timestamp.now(io, .real));
 
-    std.debug.print("part1: {d}  {}\n", .{ p1, t1.raw });
-    std.debug.print("part2: {d}  {}\n", .{ p2, t2.raw });
+    std.debug.print("part1: {any}  {}\n", .{ p1, t1.raw });
+    std.debug.print("part2: {any}  {}\n", .{ p2, t2.raw });
 }
 
 fn readInput(io: std.Io, allocator: std.mem.Allocator, day: u16) ![]const u8 {
